@@ -1,0 +1,141 @@
+"html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANTHONY'S Study App</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f6fb;
+ color:#10213d;
+}
+header{
+ background:#08152e;
+ color:white;
+ padding:25px 20px;
+}
+.logo{font-size:28px;font-weight:bold}
+header p{color:#ccd7eb}
+main{padding:20px;max-width:800px;margin:auto}
+.hero{
+ background:#10264b;
+ color:white;
+ padding:25px;
+ border-radius:18px;
+}
+button{
+ background:#2563eb;
+ color:white;
+ border:0;
+ padding:13px 18px;
+ border-radius:9px;
+ font-size:16px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.card{
+ background:white;
+ padding:22px 10px;
+ text-align:center;
+ border-radius:13px;
+ border:1px solid #ddd;
+}
+.card b{font-size:19px}
+.section{
+ background:white;
+ padding:20px;
+ margin-top:20px;
+ border-radius:15px;
+}
+input,select{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ border:1px solid #ccc;
+ border-radius:8px;
+ font-size:16px;
+}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ANTHONY'S</div>
+<p>Learn. Ask. Understand.</p>
+</header>
+
+<main>
+<div class="hero">
+<h1>Welcome to ANTHONY'S!</h1>
+<p>Your free study platform for Classes 1 to 12.</p>
+<button onclick="document.getElementById('classes').scrollIntoView()">
+Start Learning
+</button>
+</div>
+
+<h2>Explore Classes</h2>
+<div class="grid" id="classes">
+<div class="card"><b>Class 1–4</b><p>Primary</p></div>
+<div class="card"><b>Class 5–8</b><p>Middle</p></div>
+<div class="card"><b>Class 9–10</b><p>Secondary</p></div>
+<div class="card"><b>Class 11–12</b><p>Senior</p></div>
+</div>
+
+<div class="section">
+<h2>Choose Your Class</h2>
+<select id="grade">
+<option>Select Class</option>
+</select>
+</div>
+
+<div class="section">
+<h2>🤖 Ask Your Question</h2>
+<input id="question" placeholder="Type your study question">
+<button onclick="ask()">Submit</button>
+<p id="answer">Your question will appear here.</p>
+</div>
+
+<div class="section">
+<h2>📚 Study Tools</h2>
+<div class="grid">
+<div class="card">📝<p>Notes</p></div>
+<div class="card">📖<p>Lessons</p></div>
+<div class="card">✍️<p>Tests</p></div>
+<div class="card">🎯<p>Goals</p></div>
+</div>
+</div>
+</main>
+
+<footer>
+ANTHONY'S © 2026
+<br>Made for learners everywhere.
+</footer>
+
+<script>
+const grade=document.getElementById("grade");
+for(let i=1;i<=12;i++){
+ let option=document.createElement("option");
+ option.value=i;
+ option.textContent="Class "+i;
+ grade.appendChild(option);
+}
+function ask(){
+ let q=document.getElementById("question").value;
+ document.getElementById("answer").textContent=
+ q ? "Your question: "+q+" (AI connection coming soon!)" :
+ "Please enter a question.";
+}
+</script>
+
+</body>
+</html>
+```
